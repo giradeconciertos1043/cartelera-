@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartelera - Gira de Conciertos 104.3 Fm</title>
+    <meta name="description" content="Cartelera de conciertos en Guadalajara - Radio UdeG 104.3 Fm">
+    <style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: #333; line-height: 1.6; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+header { background: rgba(255,255,255,0.95); padding: 20px 0; border-bottom: 4px solid #764ba2; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+.header-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.logo { font-size: 24px; font-weight: bold; color: #764ba2; }
+.header-info { text-align: right; font-size: 14px; color: #666; }
+.contador { font-weight: bold; color: #764ba2; }
+.info-bar { background: rgba(255,255,255,0.9); padding: 15px 0; margin: 20px 0; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 20px; }
+.reloj, .clima { text-align: center; font-size: 18px; font-weight: bold; color: #764ba2; }
+.reloj span, .clima span { display: block; font-size: 14px; color: #666; font-weight: normal; }
+.radio-section { background: rgba(255,255,255,0.95); padding: 30px; border-radius: 15px; margin: 30px 0; box-shadow: 0 5px 20px rgba(0,0,0,0.15); text-align: center; }
+.radio-title { font-size: 22px; color: #764ba2; margin-bottom: 20px; }
+.player { display: inline-block; background: #764ba2; padding: 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(118,75,162,0.3); }
+.player-btn { background: none; border: none; color: white; font-size: 40px; cursor: pointer; margin: 0 10px; transition: transform 0.2s; }
+.player-btn:hover { transform: scale(1.1); }
+.player-btn:active { transform: scale(0.9); }
+.player-status { margin-top: 15px; color: #fff; font-weight: bold; }
+.cartelera-section { margin: 40px 0; }
+.section-title { font-size: 24px; color: white; text-align: center; margin-bottom: 30px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+.eventos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+.evento-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.15); transition: transform 0.3s, box-shadow 0.3s; animation: fadeIn 0.5s ease; }
+.evento-card:hover { transform: translateY(-8px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+.evento-imagen { height: 220px; overflow: hidden; position: relative; }
+.evento-imagen img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.evento-card:hover .evento-imagen img { transform: scale(1.05); }
+.evento-info { padding: 20px; }
+.evento-fecha { font-size: 13px; color: #764ba2; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: block; }
+.evento-titulo { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 10px; line-height: 1.3; }
+.evento-sede { font-size: 14px; color: #666; margin-bottom: 12px; display: block; }
+.evento-desc { font-size: 13px; color: #888; margin-bottom: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.evento-boton { display: inline-block; background: #764ba2; color: white; padding: 10px 20px; text-decoration: none; border-radius: 25px; font-weight: bold; font-size: 13px; transition: background 0.3s; }
+.evento-boton:hover { background: #5a3d8a; }
+.galeria-section { margin: 40px 0; background: rgba(255,255,255,0.95); padding: 30px; border-radius: 15px; }
+.galeria-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+.galeria-item { height: 150px; overflow: hidden; border-radius: 10px; position: relative; }
+.galeria-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.galeria-item:hover img { transform: scale(1.1); }
+.chat-section { margin: 40px 0; background: rgba(255,255,255,0.95); padding: 30px; border-radius: 15px; }
+.chat-box { background: #f8f9fa; border-radius: 10px; height: 300px; overflow-y: auto; padding: 15px; margin-bottom: 15px; border: 2px solid #ddd; }
+.chat-mensaje { background: white; padding: 10px 15px; border-radius: 15px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); max-width: 80%; }
+.chat-input-area { display: flex; gap: 10px; }
+.chat-input { flex: 1; padding: 10px 15px; border: 2px solid #ddd; border-radius: 25px; outline: none; }
+.chat-btn { background: #764ba2; color: white; border: none; padding: 10px 20px; border-radius: 25px; font-weight: bold; cursor: pointer; }
+.sorteo-section { margin: 40px 0; background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%); padding: 30px; border-radius: 15px; color: white; text-align: center; }
+.sorteo-title { font-size: 24px; margin-bottom: 20px; }
+.sorteo-btn { background: white; color: #ee5a5a; border: none; padding: 15px 30px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; transition: transform 0.2s; }
+.sorteo-btn:hover { transform: scale(1.05); }
+footer { background: rgba(0,0,0,0.8); color: white; text-align: center; padding: 30px 0; margin-top: 40px; }
+.footer-links { margin-bottom: 15px; }
+.footer-links a { color: #764ba2; text-decoration: none; margin: 0 10px; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 768px) { .container { padding: 10px; } .header-content { flex-direction: column; gap: 15px; text-align: center; } .info-bar { flex-direction: column; } .player { padding: 15px; } .player-btn { font-size: 30px; } .chat-mensaje { max-width: 90%; } }
+@media (max-width: 480px) { .eventos-grid { grid-template-columns: 1fr; } .galeria-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <div class="header-content">
+                <div class="logo">📻 Gira de Conciertos 104.3 Fm</div>
+                <div class="header-info">
+                    <div class="contador">84 eventos programados</div>
+                    <div>Radio UdeG • Guadalajara</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="info-bar">
+            <div class="reloj">
+                <span id="reloj">--:--:--</span>
+                <span>Hora local</span>
+            </div>
+            <div class="clima">
+                <span id="clima">--°C</span>
+                <span>Guadalajara</span>
+            </div>
+        </div>
+        
+        <div class="radio-section">
+            <div class="radio-title">🎧 Escucha 104.3 Fm en vivo</div>
+            <div class="player">
+                <button class="player-btn" onclick="toggleRadio()">⏯</button>
+                <div class="player-status" id="radioEstado">Detenido</div>
+            </div>
+        </div>
+        
+        <div class="cartelera-section">
+            <h2 class="section-title">📅 Cartelera de Conciertos</h2>
+            <div class="eventos-grid" id="gridEventos">
+                
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Los niños no lloran" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-04</div>
+                <h3 class="evento-titulo">Los niños no lloran</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1518/Los-ninos-no-lloran-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Cuarteto Jalisco" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-05</div>
+                <h3 class="evento-titulo">Cuarteto Jalisco</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1514/Cuarteto-Jalisco-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El Cascanueces" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-05</div>
+                <h3 class="evento-titulo">El Cascanueces</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1508/El-Cascanueces-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Los niños no lloran" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-05</div>
+                <h3 class="evento-titulo">Los niños no lloran</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1518/Los-ninos-no-lloran-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1341/imagen_grande.jpg" alt="CHELO" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-05</div>
+                <h3 class="evento-titulo">CHELO</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1341" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://teatrodiana.com/assets/eventos/1783098668iZJXHa.webp" alt="INSPECTOR" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-05</div>
+                <h3 class="evento-titulo">INSPECTOR</h3>
+                <div class="evento-sede">📍 Teatro Diana</div>
+                
+                <a href="https://teatrodiana.com/evento/2372/INSPECTOR-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://teatrodiana.com/assets/eventos/1790343334_07ab96452e95.webp" alt="MUSTARD SERVICE" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-05</div>
+                <h3 class="evento-titulo">MUSTARD SERVICE</h3>
+                <div class="evento-sede">📍 Teatro Diana</div>
+                
+                <a href="https://teatrodiana.com/evento/2403/MUSTARD-SERVICE-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Se Regalan Dudas presenta:" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-06</div>
+                <h3 class="evento-titulo">Se Regalan Dudas presenta:</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1509/Se-Regalan-Dudas-presenta%3A-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://teatrodiana.com/assets/eventos/1794530464_48fbc385b6af.webp" alt="EL ESPÍRITU DE LA NAVIDAD" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-06</div>
+                <h3 class="evento-titulo">EL ESPÍRITU DE LA NAVIDAD</h3>
+                <div class="evento-sede">📍 Teatro Diana</div>
+                
+                <a href="https://teatrodiana.com/evento/2414/EL-ESPIRITU-DE-LA-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://teatrodiana.com/assets/eventos/1794530526_0fcff9a96b5a.webp" alt="DIARIO VIVO, FASCINADOS POR LO HUMANO" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-06</div>
+                <h3 class="evento-titulo">DIARIO VIVO, FASCINADOS POR LO HUMANO</h3>
+                <div class="evento-sede">📍 Teatro Diana</div>
+                
+                <a href="https://teatrodiana.com/evento/2415/DIARIO-VIVO%2C-FASCINADOS-POR-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El Cascanueces" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-06</div>
+                <h3 class="evento-titulo">El Cascanueces</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1508/El-Cascanueces-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Concierto Incluyente" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-08</div>
+                <h3 class="evento-titulo">Concierto Incluyente</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1534/Concierto-Incluyente-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://teatrodiana.com/assets/eventos/1785959076b0mTHa.webp" alt="EL CASCANUECES POR WORLD BALLET TOUR" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-10</div>
+                <h3 class="evento-titulo">EL CASCANUECES POR WORLD BALLET TOUR</h3>
+                <div class="evento-sede">📍 Teatro Diana</div>
+                
+                <a href="https://teatrodiana.com/evento/2373/EL-CASCANUECES-POR-WORLD-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Kopalli, el espíritu astral" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-10</div>
+                <h3 class="evento-titulo">Kopalli, el espíritu astral</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1502/Kopalli%2C-el-espiritu-astral-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Instituto Nelson Mandela presenta:" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-11</div>
+                <h3 class="evento-titulo">Instituto Nelson Mandela presenta:</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1522/Instituto-Nelson-Mandela-presenta%3A-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Los niños no lloran" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-11</div>
+                <h3 class="evento-titulo">Los niños no lloran</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1518/Los-ninos-no-lloran-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://teatrodiana.com/assets/eventos/1793216138_8fa62c224956.webp" alt="44dB EN VIVO FEST 2026" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-11</div>
+                <h3 class="evento-titulo">44dB EN VIVO FEST 2026</h3>
+                <div class="evento-sede">📍 Teatro Diana</div>
+                
+                <a href="https://teatrodiana.com/evento/2412/44dB-EN-VIVO-FEST-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1334/imagen_grande.png" alt="SIDDHARTHA" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-11</div>
+                <h3 class="evento-titulo">SIDDHARTHA</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1334" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Kopalli, el espíritu astral" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-11</div>
+                <h3 class="evento-titulo">Kopalli, el espíritu astral</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1502/Kopalli%2C-el-espiritu-astral-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Samson et Dalila de Saint-Saëns" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-12</div>
+                <h3 class="evento-titulo">Samson et Dalila de Saint-Saëns</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1453/Samson-et-Dalila-de-Saint-Saens-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://teatrodiana.com/assets/eventos/1792238031_75b8cc53dc6a.webp" alt="ESCUELA DE DANZAS ÁRABES YOUCEF THONNY PRESENTA “MAGIA EN MOVIMIENTO”" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-12</div>
+                <h3 class="evento-titulo">ESCUELA DE DANZAS ÁRABES YOUCEF THONNY PRESENTA “MAGIA EN MOVIMIENTO”</h3>
+                <div class="evento-sede">📍 Teatro Diana</div>
+                
+                <a href="https://teatrodiana.com/evento/2406/ESCUELA-DE-DANZAS-ARABES-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Kopalli, el espíritu astral" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-12</div>
+                <h3 class="evento-titulo">Kopalli, el espíritu astral</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1502/Kopalli%2C-el-espiritu-astral-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Orquesta Higinio Ruvalcaba" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-12</div>
+                <h3 class="evento-titulo">Orquesta Higinio Ruvalcaba</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1532/Orquesta-Higinio-Ruvalcaba-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1324/imagen_grande.png" alt="CARLOS BALLARTA" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-12</div>
+                <h3 class="evento-titulo">CARLOS BALLARTA</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1324" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://teatrodiana.com/assets/eventos/1792238331_0288c55a659d.webp" alt="LOS VAN VAN" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-12</div>
+                <h3 class="evento-titulo">LOS VAN VAN</h3>
+                <div class="evento-sede">📍 Teatro Diana</div>
+                
+                <a href="https://teatrodiana.com/evento/2408/LOS-VAN-VAN-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Academia Nuevo Jalisco presenta:" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-13</div>
+                <h3 class="evento-titulo">Academia Nuevo Jalisco presenta:</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1526/Academia-Nuevo-Jalisco-presenta%3A-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Paty Geyer Dance Center sucursal Santa Anita" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-13</div>
+                <h3 class="evento-titulo">Paty Geyer Dance Center sucursal Santa Anita</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1524/Paty-Geyer-Dance-Center-sucursal-Santa-Anita-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Kopalli, el espíritu astral" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-13</div>
+                <h3 class="evento-titulo">Kopalli, el espíritu astral</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1502/Kopalli%2C-el-espiritu-astral-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Academia Nuevo Jalisco presenta:" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-13</div>
+                <h3 class="evento-titulo">Academia Nuevo Jalisco presenta:</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1527/Academia-Nuevo-Jalisco-presenta%3A-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Paty Geyer Dance Center sucursal San Isidro" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-13</div>
+                <h3 class="evento-titulo">Paty Geyer Dance Center sucursal San Isidro</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1523/Paty-Geyer-Dance-Center-sucursal-San-Isidro-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://teatrodiana.com/assets/eventos/1789750862aMp5La.webp" alt="SESIONES ESTUDIO DIANA TEMPORADA 4: VERMISST" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-17</div>
+                <h3 class="evento-titulo">SESIONES ESTUDIO DIANA TEMPORADA 4: VERMISST</h3>
+                <div class="evento-sede">📍 Teatro Diana</div>
+                
+                <a href="https://teatrodiana.com/evento/2395/SESIONES-ESTUDIO-DIANA-TEMPORADA-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1346/imagen_grande.jpg" alt="EARTH, WIND AND FIRE" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-17</div>
+                <h3 class="evento-titulo">EARTH, WIND AND FIRE</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1346" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Los niños no lloran" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-18</div>
+                <h3 class="evento-titulo">Los niños no lloran</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1518/Los-ninos-no-lloran-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://teatrodiana.com/assets/eventos/1794530588_6e3d445bb6bb.webp" alt="EL CASCANUECES, BALLET Y ORQUESTA EN VIVO." onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-18</div>
+                <h3 class="evento-titulo">EL CASCANUECES, BALLET Y ORQUESTA EN VIVO.</h3>
+                <div class="evento-sede">📍 Teatro Diana</div>
+                
+                <a href="https://teatrodiana.com/evento/2416/EL-CASCANUECES%2C-BALLET-Y-12-2026" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1333/imagen_grande.png" alt="LA COTORRISA" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-18</div>
+                <h3 class="evento-titulo">LA COTORRISA</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1333" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1332/imagen_grande.jpg" alt="ENJAMBRE" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2026-12-19</div>
+                <h3 class="evento-titulo">ENJAMBRE</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1332" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Canticuenticos" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-01-09</div>
+                <h3 class="evento-titulo">Canticuenticos</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1525/Canticuenticos-01-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1281/imagen_grande.png" alt="DRAGON BALL - LIVE SYMPHONIC" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-01-16</div>
+                <h3 class="evento-titulo">DRAGON BALL - LIVE SYMPHONIC</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1281" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1320/imagen_grande.png" alt="HAYLEY WILLIAMS" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-01-17</div>
+                <h3 class="evento-titulo">HAYLEY WILLIAMS</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1320" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="La Fanciulla del West de Puccini" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-01-23</div>
+                <h3 class="evento-titulo">La Fanciulla del West de Puccini</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1536/La-Fanciulla-del-West-de-Puccini-01-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1340/imagen_grande.png" alt="HOY NO ME PUEDO LEVANTAR" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-01-23</div>
+                <h3 class="evento-titulo">HOY NO ME PUEDO LEVANTAR</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1340" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1349/imagen_grande.jpg" alt="LUCERO" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-01-28</div>
+                <h3 class="evento-titulo">LUCERO</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1349" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Asana Yoga Experience 2027" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-01-30</div>
+                <h3 class="evento-titulo">Asana Yoga Experience 2027</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1510/Asana-Yoga-Experience-2027-01-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Asana Yoga Experience 2027" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-01-31</div>
+                <h3 class="evento-titulo">Asana Yoga Experience 2027</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1510/Asana-Yoga-Experience-2027-01-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Asana Yoga Experience 2027" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-01-31</div>
+                <h3 class="evento-titulo">Asana Yoga Experience 2027</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1510/Asana-Yoga-Experience-2027-01-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1348/imagen_grande.jpg" alt="MELENDI" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-10</div>
+                <h3 class="evento-titulo">MELENDI</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1348" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El invencible verano de Liliana" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-13</div>
+                <h3 class="evento-titulo">El invencible verano de Liliana</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1521/El-invencible-verano-de-Liliana-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El invencible verano de Liliana" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-14</div>
+                <h3 class="evento-titulo">El invencible verano de Liliana</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1521/El-invencible-verano-de-Liliana-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1301/imagen_grande.png" alt="HILARY DUFF" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-15</div>
+                <h3 class="evento-titulo">HILARY DUFF</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1301" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1351/imagen_grande.jpg" alt="ESPINOZA PAZ" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-19</div>
+                <h3 class="evento-titulo">ESPINOZA PAZ</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1351" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El fantasma de la ópera" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-20</div>
+                <h3 class="evento-titulo">El fantasma de la ópera</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1531/El-fantasma-de-la-opera-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El fantasma de la ópera" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-20</div>
+                <h3 class="evento-titulo">El fantasma de la ópera</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1531/El-fantasma-de-la-opera-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1353/imagen_grande.jpg" alt="MARCA REGISTRADA" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-20</div>
+                <h3 class="evento-titulo">MARCA REGISTRADA</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1353" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El fantasma de la ópera" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-21</div>
+                <h3 class="evento-titulo">El fantasma de la ópera</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1531/El-fantasma-de-la-opera-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El fantasma de la ópera" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-21</div>
+                <h3 class="evento-titulo">El fantasma de la ópera</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1531/El-fantasma-de-la-opera-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El fantasma de la ópera" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-23</div>
+                <h3 class="evento-titulo">El fantasma de la ópera</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1531/El-fantasma-de-la-opera-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El fantasma de la ópera" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-24</div>
+                <h3 class="evento-titulo">El fantasma de la ópera</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1531/El-fantasma-de-la-opera-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El fantasma de la ópera" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-25</div>
+                <h3 class="evento-titulo">El fantasma de la ópera</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1531/El-fantasma-de-la-opera-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1338/imagen_grande.jpg" alt="EMMANUEL SINFÓNICO" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-25</div>
+                <h3 class="evento-titulo">EMMANUEL SINFÓNICO</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1338" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El fantasma de la ópera" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-26</div>
+                <h3 class="evento-titulo">El fantasma de la ópera</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1531/El-fantasma-de-la-opera-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El fantasma de la ópera" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-26</div>
+                <h3 class="evento-titulo">El fantasma de la ópera</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1531/El-fantasma-de-la-opera-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1337/imagen_grande.jpg" alt="JULIO PRECIADO" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-26</div>
+                <h3 class="evento-titulo">JULIO PRECIADO</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1337" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El fantasma de la ópera" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-27</div>
+                <h3 class="evento-titulo">El fantasma de la ópera</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1531/El-fantasma-de-la-opera-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El fantasma de la ópera" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-27</div>
+                <h3 class="evento-titulo">El fantasma de la ópera</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1531/El-fantasma-de-la-opera-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1297/imagen_grande.png" alt="JORGE DREXLER" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-27</div>
+                <h3 class="evento-titulo">JORGE DREXLER</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1297" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El fantasma de la ópera" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-28</div>
+                <h3 class="evento-titulo">El fantasma de la ópera</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1531/El-fantasma-de-la-opera-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="El fantasma de la ópera" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-28</div>
+                <h3 class="evento-titulo">El fantasma de la ópera</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1531/El-fantasma-de-la-opera-02-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1345/imagen_grande.jpg" alt="FOREIGNER" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-02-28</div>
+                <h3 class="evento-titulo">FOREIGNER</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1345" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1355/imagen_grande.jpg" alt="MOY BOBADILLA" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-03-05</div>
+                <h3 class="evento-titulo">MOY BOBADILLA</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1355" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1352/imagen_grande.jpg" alt="Festival Internacional de Cine en Guadalajara 42" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-03-06</div>
+                <h3 class="evento-titulo">Festival Internacional de Cine en Guadalajara 42</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1352" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1347/imagen_grande.jpg" alt="CALLE 24" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-03-13</div>
+                <h3 class="evento-titulo">CALLE 24</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1347" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Andrés Cepeda" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-03-14</div>
+                <h3 class="evento-titulo">Andrés Cepeda</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1533/Andres-Cepeda-03-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1350/imagen_grande.jpg" alt="LILA DOWNS" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-03-14</div>
+                <h3 class="evento-titulo">LILA DOWNS</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1350" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1344/imagen_grande.jpg" alt="PLACEBO" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-03-16</div>
+                <h3 class="evento-titulo">PLACEBO</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1344" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1315/imagen_grande.png" alt="JUNGLE" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-03-17</div>
+                <h3 class="evento-titulo">JUNGLE</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1315" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Conociendo Rusia" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-03-20</div>
+                <h3 class="evento-titulo">Conociendo Rusia</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1512/Conociendo-Rusia-03-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1343/imagen_grande.jpg" alt="SILVIO RODRIGUEZ" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-04-18</div>
+                <h3 class="evento-titulo">SILVIO RODRIGUEZ</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1343" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1342/imagen_grande.jpg" alt="BALLET FOLKLORICO DE MEXICO DE AMALIA HERNANDEZ" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-04-25</div>
+                <h3 class="evento-titulo">BALLET FOLKLORICO DE MEXICO DE AMALIA HERNANDEZ</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1342" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="Ara Malikian" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-05-29</div>
+                <h3 class="evento-titulo">Ara Malikian</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1519/Ara-Malikian-05-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1339/imagen_grande.jpg" alt="VICTOR GARCIA" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-06-11</div>
+                <h3 class="evento-titulo">VICTOR GARCIA</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1339" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://via.placeholder.com/400x300?text=Sin+Imagen" alt="David Garrett" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-06-12</div>
+                <h3 class="evento-titulo">David Garrett</h3>
+                <div class="evento-sede">📍 Conjunto Santander de Artes Escénicas</div>
+                
+                <a href="https://conjuntosantander.com/evento/1535/David-Garrett-06-2027" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1316/imagen_grande.png" alt="PEDRO FERNÁNDEZ" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-07-24</div>
+                <h3 class="evento-titulo">PEDRO FERNÁNDEZ</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1316" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1354/imagen_grande.jpg" alt="ELÍAS MEDINA" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-08-21</div>
+                <h3 class="evento-titulo">ELÍAS MEDINA</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1354" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+
+        <div class="evento-card">
+            <div class="evento-imagen">
+                <img src="https://auditorio-telmex.com/archivos/evento1312/imagen_grande.png" alt="SCORPIONS" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Imagen'">
+            </div>
+            <div class="evento-info">
+                <div class="evento-fecha">2027-08-27</div>
+                <h3 class="evento-titulo">SCORPIONS</h3>
+                <div class="evento-sede">📍 Auditorio Telmex</div>
+                <div class="evento-desc">Auditorio Telmex</div>
+                <a href="https://auditorio-telmex.com/evento.php?e=1312" target="_blank" class="evento-boton">Ver más</a>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+        
+        <div class="galeria-section">
+            <h2 class="section-title">📸 Galería de Conciertos</h2>
+            <div class="galeria-grid">
+                <div class="galeria-item"><img src="https://via.placeholder.com/300x200?text=Concierto+1" alt="Galería"></div>
+                <div class="galeria-item"><img src="https://via.placeholder.com/300x200?text=Concierto+2" alt="Galería"></div>
+                <div class="galeria-item"><img src="https://via.placeholder.com/300x200?text=Concierto+3" alt="Galería"></div>
+                <div class="galeria-item"><img src="https://via.placeholder.com/300x200?text=Concierto+4" alt="Galería"></div>
+                <div class="galeria-item"><img src="https://via.placeholder.com/300x200?text=Concierto+5" alt="Galería"></div>
+                <div class="galeria-item"><img src="https://via.placeholder.com/300x200?text=Concierto+6" alt="Galería"></div>
+            </div>
+        </div>
+        
+        <div class="chat-section">
+            <h2 class="section-title">💬 Chat Comunitario</h2>
+            <div class="chat-box" id="chatBox"><div class="chat-mensaje"><strong>Radio 104.3:</strong> ¡Bienvenidos a la cartelera de conciertos!</div></div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" placeholder="Escribe un mensaje..." id="chatInput">
+                <button class="chat-btn" onclick="enviarMensaje()">Enviar</button>
+            </div>
+        </div>
+        
+        <div class="sorteo-section">
+            <div class="sorteo-title">🎟️ Sorteo de Cortesías</div>
+            <button class="sorteo-btn" onclick="alert('¡Participando en el sorteo!')">Participar en el sorteo</button>
+        </div>
+        
+        <footer>
+            <div class="footer-links">
+                <a href="#">Inicio</a>
+                <a href="#">Cartelera</a>
+                <a href="#">Galería</a>
+                <a href="#">Contacto</a>
+            </div>
+            <p>&copy; 2026 Gira de Conciertos 104.3 Fm - Radio UdeG. Todos los derechos reservados.</p>
+        </footer>
+        
+    </div>
+
+    <script>
+        function actualizarReloj() {
+            const ahora = new Date();
+            const hora = ahora.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('reloj').textContent = hora;
+        }
+        setInterval(actualizarReloj, 1000);
+        actualizarReloj();
+        
+        document.getElementById('clima').textContent = '24°C';
+        
+        let radioActiva = false;
+        function toggleRadio() {
+            radioActiva = !radioActiva;
+            const btn = document.querySelector('.player-btn');
+            const estado = document.getElementById('radioEstado');
+            if (radioActiva) {
+                btn.textContent = '⏸';
+                btn.style.background = '#ff4757';
+                estado.textContent = 'En vivo - 104.3 Fm';
+                estado.style.color = '#ff4757';
+            } else {
+                btn.textContent = '⏯';
+                btn.style.background = '';
+                estado.textContent = 'Detenido';
+                estado.style.color = '#fff';
+            }
+        }
+        
+        function enviarMensaje() {
+            const input = document.getElementById('chatInput');
+            const chatBox = document.getElementById('chatBox');
+            if (input.value.trim() !== '') {
+                const mensaje = document.createElement('div');
+                mensaje.className = 'chat-mensaje';
+                mensaje.style.marginLeft = 'auto';
+                mensaje.style.background = '#e3f2fd';
+                mensaje.textContent = input.value;
+                chatBox.appendChild(mensaje);
+                chatBox.scrollTop = chatBox.scrollHeight;
+                input.value = '';
+            }
+        }
+        
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') enviarMensaje();
+        });
+    </script>
+</body>
+</html>
